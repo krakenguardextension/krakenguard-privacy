@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redirecting to Pro checkout — Kraken Guard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="4;url=https://buy.stripe.com/00w3cx3REfUH2sJgVQ2Ry00">
+<style>
+  :root {
+    --bg: #0a2e2e;
+    --surface: #0f3d3d;
+    --border: #1c4f4f;
+    --heading: #00e5cc;
+    --heading-dim: #00a691;
+    --text: rgba(255,255,255,0.92);
+    --text-body: rgba(255,255,255,0.87);
+    --muted: #8fb8b3;
+    --focus: #00e5cc;
+    --font-sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  a { color: var(--heading); text-decoration-color: var(--heading-dim); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+  .redirect-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    text-align: center;
+  }
+
+  .mark { width: 44px; height: 44px; margin: 0 auto 1rem; display: block; }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 700;
+    color: var(--heading);
+    text-wrap: balance;
+  }
+
+  .lede {
+    margin: 0 0 1.25rem;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .callout {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--heading);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    margin: 0 0 1.5rem;
+    text-align: left;
+    font-size: 0.92rem;
+  }
+  .callout p { margin: 0; }
+  .callout strong { color: var(--heading); }
+
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    background: var(--heading);
+    color: var(--bg);
+    border: none;
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    box-sizing: border-box;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+
+  .auto-note {
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+</style>
+</head>
+<body>
+
+<div class="redirect-card">
+  <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M20 4 L34 11 V21 C34 29 28 35 20 37 C12 35 6 29 6 21 V11 Z"
+          stroke="#00e5cc" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 19 L18 23 L26 15" stroke="#00e5cc" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <h1>Taking you to secure checkout</h1>
+  <p class="lede">Payments are processed by Stripe.</p>
+
+  <div class="callout">
+    <p><strong>Important:</strong> use the same email address you signed up to Kraken Guard with, or your plan won't upgrade.</p>
+  </div>
+
+  <a class="btn-primary" id="continueBtn" href="https://buy.stripe.com/00w3cx3REfUH2sJgVQ2Ry00">Continue to checkout</a>
+
+  <p class="auto-note" id="autoNote">Redirecting automatically in a few seconds…</p>
+</div>
+
+<script>
+  var STRIPE_URL = "https://buy.stripe.com/00w3cx3REfUH2sJgVQ2Ry00";
+  setTimeout(function () {
+    window.location.href = STRIPE_URL;
+  }, 4000);
+</script>
+
+</body>
+</html>
