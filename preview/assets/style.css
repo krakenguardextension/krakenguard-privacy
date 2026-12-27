@@ -175,3 +175,9 @@ p{margin:0}
 .legal th{background:#04202a;color:#e9fffe}
 @media (max-width:700px){.legal h2{font-size:22px}.legal table{display:block;overflow-x:auto}}
 .legal .toc ol{list-style:none;padding-left:0}
+/* keep the menu tidy on mid-size screens */
+@media (max-width:1180px){
+  .nav-links{gap:18px}
+  .nav-links a.navl{font-size:15px}
+  .nav-links .btn{display:none}
+}
