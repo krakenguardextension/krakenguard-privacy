@@ -146,3 +146,31 @@ p{margin:0}
 .chip{box-shadow:0 0 14px rgba(10,248,247,.2),inset 0 0 10px rgba(10,248,247,.1)}
 .brand span{text-shadow:0 0 14px rgba(10,248,247,.5)}
 @media (max-width:700px){.kicker{font-size:11px;letter-spacing:3px}.hero h1{font-size:clamp(38px,11vw,56px)}}
+
+/* screenshots and roadmap */
+.shots{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start}
+.shot{margin:0;text-align:center;width:min(300px,100%)}
+.shot img{width:100%;height:auto;display:block;border-radius:14px;border:2px solid #0c5560;box-shadow:0 0 36px rgba(10,248,247,.2)}
+.shot figcaption{margin-top:14px;color:#c3e9ee;font-weight:500}
+.road-img{max-width:720px;margin:0 auto;border:2px solid #0c5560;border-radius:20px;overflow:hidden;box-shadow:0 0 50px rgba(10,248,247,.2)}
+.road-img img{width:100%;height:auto;display:block}
+
+/* legal pages (terms and privacy) */
+.legal h1{font-size:clamp(32px,6vw,48px)}
+.legal .updated{margin-top:12px;color:#9ccdd3;font-size:15px}
+.legal h2{text-align:left;margin:44px 0 12px;font-size:26px;color:#0af8f7;scroll-margin-top:16px}
+.legal h3{margin:28px 0 8px;font-size:20px;color:#e9fffe}
+.legal p,.legal li{color:#c3e9ee}
+.legal p{margin:0 0 14px}
+.legal ul,.legal ol{margin:0 0 16px;padding-left:24px}
+.legal li{margin-bottom:6px}
+.legal a{color:#0af8f7;text-decoration:underline;overflow-wrap:anywhere}
+.legal strong{color:#e9fffe}
+.legal hr{border:0;border-top:1px solid #0c5560;margin:36px 0}
+.legal .toc{background:#03171f;border:1px solid #0c5560;border-radius:16px;padding:20px 24px;margin:32px 0 0}
+.legal .toc p{margin:0 0 8px;font-weight:600;color:#e9fffe}
+.legal .toc ol{margin:0}
+.legal table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px}
+.legal th,.legal td{border:1px solid #0c5560;padding:10px 12px;text-align:left;vertical-align:top;color:#c3e9ee}
+.legal th{background:#04202a;color:#e9fffe}
+@media (max-width:700px){.legal h2{font-size:22px}.legal table{display:block;overflow-x:auto}}
