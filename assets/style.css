@@ -181,3 +181,8 @@ p{margin:0}
   .nav-links a.navl{font-size:15px}
   .nav-links .btn{display:none}
 }
+/* phones: show every menu link, wrapping onto two lines if needed */
+@media (max-width:700px){
+  .nav-links{gap:2px 16px;width:100%}
+  .nav-links a.navl{font-size:15px;padding:8px 0}
+}
