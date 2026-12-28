@@ -1,337 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roadmap — Kraken Guard</title>
-<meta name="description" content="Public roadmap for the Kraken Guard browser extension.">
-<style>
-  :root {
-    --bg: #0a2e2e;
-    --surface: #0f3d3d;
-    --border: #1c4f4f;
-    --heading: #00e5cc;
-    --heading-dim: #00a691;
-    --text: rgba(255,255,255,0.92);
-    --text-body: rgba(255,255,255,0.87);
-    --muted: #8fb8b3;
-    --focus: #00e5cc;
-    --font-sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
-    --radius: 10px;
-  }
-
-  * { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text-body);
-    font-family: var(--font-sans);
-    font-size: clamp(15px, 1.5vw, 17px);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: var(--heading); text-decoration-color: var(--heading-dim); text-underline-offset: 2px; }
-  a:hover { text-decoration-color: var(--heading); }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-
-  .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 2.5rem 1.5rem 2rem;
-  }
-
-  .header-inner {
-    max-width: 680px;
-    margin: 0 auto;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .mark {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    margin-top: 0.2rem;
-  }
-
-  .header-text h1 {
-    margin: 0 0 0.35rem;
-    font-size: clamp(1.5rem, 4vw, 1.9rem);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--heading);
-    text-wrap: balance;
-  }
-
-  .tagline {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-
-  main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 4rem;
-  }
-
-  .lede {
-    font-size: 1.05rem;
-    color: var(--text);
-    margin: 0 0 2.5rem;
-  }
-
-  .milestones {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin: 0 0 1.5rem;
-  }
-
-  .milestone {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.5rem;
-  }
-
-  .milestone-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.6rem;
-  }
-
-  .milestone-heading {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-
-  .milestone-tier {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .milestone-target {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--heading);
-  }
-
-  .milestone-badge {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.6rem;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-  .milestone-badge.live {
-    background: rgba(0,229,204,0.15);
-    color: var(--heading);
-    border: 1px solid var(--heading-dim);
-  }
-  .milestone-badge.locked {
-    background: rgba(143,184,179,0.1);
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .milestone p { margin: 0 0 0.5rem; }
-  .milestone p:last-child { margin-bottom: 0; }
-  .milestone ul { margin: 0.5rem 0 0; padding-left: 1.3rem; }
-  .milestone li { margin-bottom: 0.3rem; }
-  .milestone li:last-child { margin-bottom: 0; }
-
-  .roadmap-note {
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin: 0 0 1rem;
-  }
-
-  footer {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 1.5rem 3rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-  footer a { color: var(--muted); }
-  footer .footer-links { margin-top: 0.5rem; }
-  footer .footer-links a { color: var(--heading); }
-  footer .footer-links a:not(:last-child)::after { content: " · "; color: var(--muted); }
-
-  @media print {
-    body { background: #fff; color: #111; }
-    .site-header { background: #fff; border-color: #ccc; }
-    .milestone-target, .header-text h1 { color: #006e5f; }
-    a { color: #006e5f; }
-  }
-
-  /* ── Site navigation ── */
-  .site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--bg);
-    border-bottom: 1px solid var(--heading-dim);
-    box-shadow: 0 1px 14px rgba(0, 229, 204, 0.18);
-  }
-
-  .site-nav-inner {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0.75rem 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 1.25rem;
-  }
-
-  .site-nav-link {
-    color: var(--heading);
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    padding: 0.2rem 0.1rem;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-  }
-  .site-nav-link:hover { text-decoration-color: var(--heading); }
-  .site-nav-link[aria-current="page"] {
-    color: var(--text);
-    border-bottom-color: var(--heading);
-  }
-
-  @media (max-width: 480px) {
-    .site-nav-inner { gap: 0.35rem 0.9rem; padding: 0.65rem 1rem; }
-    .site-nav-link { font-size: 0.82rem; }
-  }
-
-  @media print {
-    .site-nav { display: none; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap | Kraken Guard</title>
+<meta name="description" content="Roadmap for Kraken Guard, the browser extension that hides posts from the accounts and keywords you block.">
+<meta name="theme-color" content="#01070b">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<nav class="site-nav" aria-label="Main navigation">
-  <div class="site-nav-inner">
-    <a href="index.html" class="site-nav-link">Home</a>
-    <a href="roadmap.html" class="site-nav-link" aria-current="page">Roadmap</a>
-    <a href="terms.html" class="site-nav-link">Terms and Conditions</a>
-    <a href="/privacy.html" class="site-nav-link">Privacy Policy</a>
-  </div>
-</nav>
-
 <header class="site-header">
-  <div class="header-inner">
-    <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M20 4 L34 11 V21 C34 29 28 35 20 37 C12 35 6 29 6 21 V11 Z"
-            stroke="#00e5cc" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M14 19 L18 23 L26 15" stroke="#00e5cc" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="header-text">
-      <h1>Kraken Guard Roadmap</h1>
-      <p class="tagline">Defend your feed</p>
-    </div>
-  </div>
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="/"><img src="assets/logo.jpg" alt="Kraken Guard logo" width="44" height="44"><span>KRAKEN GUARD</span></a>
+<div class="nav-links">
+<a class="navl" href="/">Home</a>
+<a class="navl" href="/#pricing">Pricing</a>
+<a class="navl" href="/roadmap.html">Roadmap</a>
+<a class="navl" href="/terms.html">Terms</a>
+<a class="navl" href="/privacy.html">Privacy</a>
+<a class="navl" href="/manage.html">Manage subscription</a>
+</div>
+</nav>
 </header>
 
-<main>
-  <p class="lede">Kraken Guard grows with its community. Every time we reach a milestone of paying subscribers, we unlock the next set of features.</p>
+<main class="narrow legal">
+<h1>Roadmap</h1>
+<p>Defend your feed</p>
 
-  <div class="milestones">
-    <div class="milestone">
-      <div class="milestone-header">
-        <div class="milestone-heading">
-          <span class="milestone-tier">Tier 1</span>
-          <span class="milestone-target">0–100 paying subscribers</span>
-        </div>
-        <span class="milestone-badge live">Live now</span>
-      </div>
-      <p>Current features on Chrome and Edge:</p>
-      <ul>
-        <li>YouTube, TikTok, Reddit and X filtering</li>
-        <li>Free, Pro and Pro+ plans</li>
-        <li>Community suggestions</li>
-      </ul>
-    </div>
+<div class="road-img"><img src="assets/roadmap.jpg" alt="Kraken Guard roadmap poster" width="1122" height="1402"></div>
 
-    <div class="milestone">
-      <div class="milestone-header">
-        <div class="milestone-heading">
-          <span class="milestone-tier">Tier 2</span>
-          <span class="milestone-target">100+ paying subscribers</span>
-        </div>
-      </div>
-      <p>More platforms: Instagram, Facebook, Threads and Twitch.</p>
-    </div>
+<p>Kraken Guard grows with its community. Every time we reach a milestone of paying subscribers, we unlock the next set of features.</p>
 
-    <div class="milestone">
-      <div class="milestone-header">
-        <div class="milestone-heading">
-          <span class="milestone-tier">Tier 3</span>
-          <span class="milestone-target">250+ paying subscribers</span>
-        </div>
-      </div>
-      <p>Safari support and filtering statistics.</p>
-    </div>
+<h2>Tier 1</h2>
+<h3>0–100 paying subscribers</h3>
+<p>Live now</p>
+<p>Current features on Chrome and Edge:</p>
+<ul>
+  <li>YouTube, TikTok, Reddit and X filtering</li>
+  <li>Free, Pro and Pro+ plans</li>
+  <li>Community suggestions</li>
+</ul>
 
-    <div class="milestone">
-      <div class="milestone-header">
-        <div class="milestone-heading">
-          <span class="milestone-tier">Tier 4</span>
-          <span class="milestone-target">500+ paying subscribers</span>
-        </div>
-        <span class="milestone-badge locked">Details coming soon</span>
-      </div>
-      <p>New product launch: something new is coming.</p>
-    </div>
+<h2>Tier 2</h2>
+<h3>100+ paying subscribers</h3>
+<p>More platforms: Instagram, Facebook, Threads and Twitch.</p>
 
-    <div class="milestone">
-      <div class="milestone-header">
-        <div class="milestone-heading">
-          <span class="milestone-tier">Tier 5</span>
-          <span class="milestone-target">1,000+ paying subscribers</span>
-        </div>
-      </div>
-      <p>Family plans and Kraken Guard mobile apps.</p>
-    </div>
+<h2>Tier 3</h2>
+<h3>250+ paying subscribers</h3>
+<p>Safari support and filtering statistics.</p>
 
-    <div class="milestone">
-      <div class="milestone-header">
-        <div class="milestone-heading">
-          <span class="milestone-tier">Tier 6</span>
-          <span class="milestone-target">2,500+ Pro+ subscribers</span>
-        </div>
-      </div>
-      <p>Screen time management, enterprise plans and API access.</p>
-    </div>
-  </div>
+<h2>Tier 4</h2>
+<h3>500+ paying subscribers</h3>
+<p>Details coming soon</p>
+<p>New product launch: something new is coming.</p>
 
-  <p class="roadmap-note">Milestones count paying subscribers (Pro and Pro+ combined). Tier 6 counts Pro+ subscribers only. This roadmap is a plan, not a promise, and may change as we learn what users need.</p>
+<h2>Tier 5</h2>
+<h3>1,000+ paying subscribers</h3>
+<p>Family plans and Kraken Guard mobile apps.</p>
+
+<h2>Tier 6</h2>
+<h3>2,500+ Pro+ subscribers</h3>
+<p>Screen time management, enterprise plans and API access.</p>
+
+<p>Milestones count paying subscribers (Pro and Pro+ combined). Tier 6 counts Pro+ subscribers only. This roadmap is a plan, not a promise, and may change as we learn what users need.</p>
 </main>
 
-<footer>
-  <p>© 2026 Kraken Guard. This roadmap applies to the Kraken Guard browser extension and its associated services.</p>
-  <p class="footer-links"><a href="/privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="index.html">Back to home</a></p>
+<footer class="site-footer" style="margin-top:60px">
+<div class="wrap foot" style="padding-top:36px;padding-bottom:36px;align-items:center">
+<span class="muted" style="font-size:15px">Kraken Guard. Defend your feed.</span>
+<div class="foot-links" style="flex:0 1 auto;font-size:15px">
+<a href="/privacy.html">Privacy policy</a>
+<a href="/terms.html">Terms</a>
+<a href="mailto:krakenguardextension@gmail.com">Contact</a>
+</div>
+</div>
 </footer>
 
 </body>
